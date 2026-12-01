@@ -2,23 +2,24 @@ class Solution
 {
     public int[] finalPrices(int[] prices) 
     {
-        int[] result = new int[prices.length];
-        for(int i = 0; i < prices.length; i++)
+        int n = prices.length;
+        Deque<Integer> stack = new ArrayDeque<>();
+        int[] result = new int[n];
+        for(int i = n - 1; i >= 0; i--)
         {
-            boolean discount = false;
-            for(int j = i + 1; j < prices.length; j++)
+            while(!stack.isEmpty() && stack.peek() > prices[i])
             {
-                if(prices[j] <= prices[i])
-                {
-                    result[i] = prices[i] - prices[j];
-                    discount = true;
-                    break;
-                }
+                stack.pop();
             }
-            if(!discount)
+            if(!stack.isEmpty())
+            {
+                result[i] = prices[i] - stack.peek();
+            }
+            else
             {
                 result[i] = prices[i];
             }
+            stack.push(prices[i]);
         }
         return result;
     }
