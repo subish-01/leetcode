@@ -2,50 +2,29 @@ class Solution
 {
     public int[] asteroidCollision(int[] asteroids) 
     {
-        ArrayList<Integer> list = new ArrayList<>();
-        for(int ast : asteroids)
+        Deque<Integer> stack = new ArrayDeque<>();
+        for(int i = 0; i < asteroids.length; i++)
         {
-            list.add(ast);
-        }
-        int i = 0;
-        while(i < list.size() - 1)
-        {
-            int a = list.get(i);
-            int b = list.get(i + 1);
-            if(a > 0 && b < 0)
+            while(!stack.isEmpty() && asteroids[i] < 0 && stack.peek() > 0 && stack.peek() < Math.abs(asteroids[i]))
             {
-                if(a < Math.abs(b))
+                stack.pop();
+            }
+            if(!stack.isEmpty() && asteroids[i] < 0 && stack.peek() > 0)
+            {
+                if(stack.peek() == Math.abs(asteroids[i]))
                 {
-                    list.remove(i);
-                    if(i > 0)
-                    {
-                        i--;
-                    }
-                }
-                else if(Math.abs(b) < a)
-                {
-                    list.remove(i+1);
-                }
-                else
-                {
-                    list.remove(i+1);
-                    list.remove(i);
-                    if(i > 0)
-                    {
-                        i--;
-                    }
+                    stack.pop();
                 }
             }
             else
             {
-                i++;
+                stack.push(asteroids[i]);
             }
         }
-        int[] result = new int[list.size()];
-        int indx = 0;
-        for(int num : list)
+        int[] result = new int[stack.size()];
+        for(int i = stack.size() - 1; i>= 0; i--)
         {
-            result[indx++] = num;
+            result[i] = stack.pop();
         }
         return result;
     }
