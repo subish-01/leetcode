@@ -2,30 +2,62 @@ class Solution
 {
     public boolean backspaceCompare(String s, String t) 
     {
-        return backspace(s).equals(backspace(t));
-    }
-    public String backspace(String str)
-    {
-        Deque<Character> stack = new ArrayDeque<>();
-        for(char ch : str.toCharArray())
+        int i = s.length() - 1;
+        int j = t.length() - 1;
+        int skip_s = 0,skip_t = 0;
+        while(i >= 0 || j >= 0)
         {
-            if(ch == '#')
+            while(i >= 0)
             {
-                if(!stack.isEmpty())
+                if(s.charAt(i) == '#')
                 {
-                    stack.pop();
+                    skip_s++;
+                    i--;
+                }
+                else if(skip_s > 0)
+                {
+                    i--;
+                    skip_s--;
+                }
+                else
+                {
+                    break;
+                }
+            }
+            while(j >= 0)
+            {
+                if(t.charAt(j) == '#')
+                {
+                    skip_t++;
+                    j--;
+                }
+                else if(skip_t > 0)
+                {
+                    j--;
+                    skip_t--;
+                }
+                else
+                {
+                    break;
+                }
+            }
+            if(i >= 0 && j >= 0)
+            {
+                if(s.charAt(i) != t.charAt(j))
+                {
+                    return false;
                 }
             }
             else
             {
-                stack.push(ch);
+                if(i >= 0 || j >= 0)
+                {
+                    return false;
+                }
             }
+            i--;
+            j--;
         }
-        StringBuilder sb = new StringBuilder();
-        while(!stack.isEmpty())
-        {
-            sb.append(stack.pollLast());
-        }
-        return sb.toString();
+        return true;
     }
 }
