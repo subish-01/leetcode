@@ -2,21 +2,25 @@ class Solution
 {
     public boolean isValid(String s) 
     {
-        StringBuilder sb = new StringBuilder(s);
-        for(int i = 0; i < sb.length() - 1;)
+        HashMap<Character,Character> map = new HashMap<>();
+        map.put(')','(');
+        map.put('}','{');
+        map.put(']','[');
+        Stack<Character> stack = new Stack<>();
+        for(char ch : s.toCharArray())
         {
-            char a = sb.charAt(i);
-            char b = sb.charAt(i + 1);
-            if((a == '(' && b == ')') || (a == '[' && b == ']') || (a == '{' && b =='}'))
+            if(map.containsKey(ch))
             {
-                sb.delete(i,i + 2);
-                if(i > 0) i--;
+                if(stack.isEmpty() || map.get(ch) != stack.pop())
+                {
+                    return false;
+                }
             }
             else
             {
-                i++;
+                stack.push(ch);
             }
         }
-        return sb.length() == 0;
+        return stack.isEmpty();
     }
 }
