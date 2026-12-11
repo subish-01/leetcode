@@ -2,21 +2,23 @@ class Solution
 {
     public int scoreOfParentheses(String s) 
     {
-        Stack<Integer> stack = new Stack<>();
-        stack.push(0);
-        for(char ch : s.toCharArray())
+        int count = 0;
+        int score = 0;
+        for(int i = 0; i < s.length(); i++)
         {
-            if(ch == '(')
+            if(s.charAt(i) == '(')
             {
-                stack.push(0);
+                count++;
             }
             else
             {
-                int value = Math.max(2 * stack.pop(),1);
-                int score = value + stack.pop();
-                stack.push(score);
+                count--;
+                if(s.charAt(i - 1) == '(')
+                {
+                    score += 1 << count;
+                }
             }
         }
-        return stack.pop();
+        return score;
     }
 }
